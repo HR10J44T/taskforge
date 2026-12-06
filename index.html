@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskForge: verified feature tasks for pallets/click</title>
+<meta name="description" content="Validation report for Harbor feature-development tasks generated from pallets/click 8.5.1.">
+<style>
+:root{--ink:#0f1b2d;--muted:#55627a;--line:#dfe5ee;--bg:#f6f8fb;--card:#fff;--accent:#1f5fd6;
+--pass:#16794c;--pass-bg:#e6f4ec;--warn:#9a5b00;--warn-bg:#fdf1de;--zero:#5b6577;--zero-bg:#eef1f5;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}code{font-family:var(--mono);font-size:.88em;background:#eef2f8;padding:.1em .35em;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:36px 0 30px}
+header h1{margin:0;font-size:28px;letter-spacing:-.01em}header p{margin:6px 0 0;color:#b9c6dc;max-width:720px}
+header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:12px var(--mono);background:#1d2e48;color:#d5e1f5;padding:4px 9px;border-radius:999px}
+header a.btn{display:inline-block;margin-top:18px;color:#fff;border:1px solid #3b5277;padding:7px 14px;border-radius:6px;text-decoration:none;font-size:14px}
+header a.btn:hover{background:#1d2e48}
+main{padding:28px 0 60px}
+h2{font-size:19px;margin:34px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#fafbfd}
+.tbl tr:last-child td{border-bottom:0}.num{font-family:var(--mono);text-align:right!important;white-space:nowrap}
+.badge{font:12px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.b-pass{background:var(--pass-bg);color:var(--pass)}.b-zero{background:var(--zero-bg);color:var(--zero)}.b-warn{background:var(--warn-bg);color:var(--warn)}
+.scroll{overflow-x:auto}
+.note{background:var(--warn-bg);border:1px solid #f0d9b0;border-radius:10px;padding:12px 16px;color:#5c3a00;font-size:14px}
+details.task{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+details.task>summary{cursor:pointer;padding:14px 16px;list-style:none;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+details.task>summary::-webkit-details-marker{display:none}
+details.task>summary:before{content:"▸";color:var(--muted);transition:transform .15s}
+details[open].task>summary:before{transform:rotate(90deg)}
+details.task>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.t-title{font-weight:600}.t-id{font:12px var(--mono);color:var(--muted)}
+.body{padding:0 18px 18px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.body h3{font-size:14px;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.instr{font-size:14px}.instr h2,.instr h3,.instr h4{font-size:16px;margin:12px 0 6px;color:var(--ink);text-transform:none;letter-spacing:0}
+pre{font:12px/1.5 var(--mono);background:#0f1b2d;color:#dce6f5;padding:12px;border-radius:8px;overflow:auto;max-height:360px}
+.diff-add{color:#8fe0a8}.diff-del{color:#ff9b9b}.diff-hunk{color:#8fb4ff}
+.kv{font-size:13px}.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+.kv div span:first-child{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>TaskForge</h1>
+<p>A spec-driven factory that turns an unmodified commit of pallets/click into Harbor 0.25.x feature-development
+tasks. A task ships only if its tests fail on the baseline, pass with the reference, and reject a plausible wrong implementation.</p>
+<div class="meta"><span class="chip">pallets/click 8.5.1</span>
+<span class="chip">base_commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</span><span class="chip">pytest</span><span class="chip">Harbor 0.25.x format</span></div>
+<a class="btn" href="https://github.com/HR10J44T/taskforge">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+<section aria-label="Summary"><div class="stats">
+<div class="stat"><b>5</b><span>task packages</span></div>
+<div class="stat"><b>5/5</b><span>passed the validation gate</span></div>
+<div class="stat"><b>54</b><span>hidden feature tests</span></div>
+<div class="stat"><b>2,459</b><span>regression tests run per variant</span></div>
+</div></section>
+
+<h2>Validation matrix</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Task</th><th class="num">Feature tests</th><th class="num">nop</th><th class="num">oracle</th>
+<th class="num">decoy</th><th class="num">Regr. failures (oracle)</th><th>Gate</th></tr></thead>
+<tbody><tr><td><a href='#click-bytesize-param-type'>Add a ByteSize parameter type</a></td><td class='num'>18</td><td class='num'><span class="badge b-zero">0</span></td><td class='num'><span class="badge b-pass">1</span></td><td class='num'><span class="badge b-pass">0.6667</span> <span class='t-id'>12/18</span></td><td class='num'>0</td><td><span class='badge b-pass'>PASS</span></td></tr><tr><td><a href='#click-delimited-param-type'>Add a Delimited list parameter type with per-item errors</a></td><td class='num'>7</td><td class='num'><span class="badge b-zero">0</span></td><td class='num'><span class="badge b-pass">1</span></td><td class='num'><span class="badge b-pass">0.8571</span> <span class='t-id'>6/7</span></td><td class='num'>0</td><td><span class='badge b-pass'>PASS</span></td></tr><tr><td><a href='#click-duration-param-type'>Add a Duration parameter type</a></td><td class='num'>17</td><td class='num'><span class="badge b-zero">0</span></td><td class='num'><span class="badge b-pass">1</span></td><td class='num'><span class="badge b-pass">0.8235</span> <span class='t-id'>14/17</span></td><td class='num'>0</td><td><span class='badge b-pass'>PASS</span></td></tr><tr><td><a href='#click-keyvalue-param-type'>Add a KeyValue parameter type with typed values</a></td><td class='num'>8</td><td class='num'><span class="badge b-zero">0</span></td><td class='num'><span class="badge b-pass">1</span></td><td class='num'><span class="badge b-pass">0.875</span> <span class='t-id'>7/8</span></td><td class='num'>0</td><td><span class='badge b-pass'>PASS</span></td></tr><tr><td><a href='#click-result-check-returncode'>Add Result.check_returncode() to the testing API</a></td><td class='num'>4</td><td class='num'><span class="badge b-zero">0</span></td><td class='num'><span class="badge b-pass">1</span></td><td class='num'><span class="badge b-pass">0.75</span> <span class='t-id'>3/4</span></td><td class='num'>0</td><td><span class='badge b-pass'>PASS</span></td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--muted)">Reward = 0 if any regression test fails, otherwise the share of feature tests passing
+(the same <code>tests/reward.py</code> runs in the Harbor verifier). Expected: nop 0, oracle 1, decoy &lt; 1.</p>
+<div class="note"><strong>Scope of this evidence:</strong> these results come from the local gate (pytest outside Docker,
+using the same reward code). The official <code>harbor run</code> nop/oracle commands are scripted in
+<code>scripts/harbor_validate.sh</code> but were not executed in the build environment.</div>
+
+<h2>Task packages</h2>
+
+<details class="task" id="click-bytesize-param-type">
+<summary><span class="t-title">Add a ByteSize parameter type</span><span class="t-id">click-bytesize-param-type</span>
+<span class="badge b-pass">gate PASS</span></summary>
+<div class="body"><div class="cols">
+<div><h3>instruction.md (agent-visible)</h3><div class="instr"><h3>Add a <code>click.ByteSize</code> parameter type</h3>
+<p>CLI tools frequently accept sizes like <code>--max-upload 25MB</code>. Add a new parameter type <code>click.ByteSize</code> to click so these values are converted to an integer number of bytes.</p>
+<h4>Requirements</h4>
+<ol>
+<li><code>click.ByteSize</code> must be importable from the top-level <code>click</code> package and be usable as <code>type=click.ByteSize()</code> on options and arguments.
+<li>Accepted input: a non-negative integer or decimal number, optional whitespace, and an optional unit. Units are case-insensitive:
+<ul>
+<li>no unit, <code>B</code> -&gt; bytes</li>
+<li><code>KB</code>, <code>MB</code>, <code>GB</code>, <code>TB</code> -&gt; powers of <strong>1000</strong></li>
+<li><code>KiB</code>, <code>MiB</code>, <code>GiB</code>, <code>TiB</code> -&gt; powers of <strong>1024</strong></li>
+<li>The result is always an <code>int</code> (truncate fractional bytes, e.g. <code>1.5KB</code> -&gt; <code>1500</code>).
+<li>An <code>int</code> value passed directly (for example from <code>default=</code>) is returned unchanged.
+<li><code>ByteSize(min=None, max=None)</code> accepts optional inclusive bounds in bytes. Values outside the bounds fail.
+<li>Any invalid value (unknown unit, empty string, negative number, garbage) must produce a normal click usage error (exit code 2), not a traceback.
+<li>The type&#x27;s <code>name</code> must be <code>&quot;bytesize&quot;</code>.
+</ul>
+</ol></div></div>
+<div><h3>Validation</h3><div class="kv"><div><span>difficulty</span><span>medium</span></div><div><span>tags</span><span>param-type, parsing, units</span></div><div><span>feature tests (fail→pass)</span><span>18</span></div><div><span>regression tests (pass→pass)</span><span>2459</span></div><div><span>nop reward</span><span><span class="badge b-zero">0</span></span></div><div><span>oracle reward</span><span><span class="badge b-pass">1</span></span></div><div><span>decoy reward</span><span><span class="badge b-pass">0.6667</span></span></div></div>
+<h3>Decoy (must be rejected)</h3><p style="font-size:14px;margin:0">Treats decimal units (KB/MB) as binary (1024-based), a common real-world mistake.</p>
+<p style="font-size:14px"><a href="https://github.com/HR10J44T/taskforge/tree/main/tasks/click-bytesize-param-type">Open task package on GitHub →</a></p></div>
+</div>
+<h3>Reference solution (solution.patch)</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bb1f72e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import ByteSize as ByteSize</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..0ebbf5a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,52 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class ByteSize(ParamType[int, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Convert a human readable size such as ``10``, ``1.5KB`` or ``2MiB`` into</span>
+<span class="diff-add">+    an integer number of bytes. Decimal units (KB, MB, GB, TB) are powers of</span>
+<span class="diff-add">+    1000, binary units (KiB, MiB, GiB, TiB) are powers of 1024. Units are case</span>
+<span class="diff-add">+    insensitive and a trailing ``B``/``b`` alone means bytes.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;bytesize&quot;</span>
+<span class="diff-add">+    _UNITS = {</span>
+<span class="diff-add">+        &quot;&quot;: 1, &quot;b&quot;: 1,</span>
+<span class="diff-add">+        &quot;kb&quot;: 1000, &quot;mb&quot;: 1000**2, &quot;gb&quot;: 1000**3, &quot;tb&quot;: 1000**4,</span>
+<span class="diff-add">+        &quot;kib&quot;: 1024, &quot;mib&quot;: 1024**2, &quot;gib&quot;: 1024**3, &quot;tib&quot;: 1024**4,</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, min: int | None = None, max: int | None = None) -&gt; None:</span>
+<span class="diff-add">+        self.min = min</span>
+<span class="diff-add">+        self.max = max</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; int:</span>
+<span class="diff-add">+        import re</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        if isinstance(value, int) and not isinstance(value, bool):</span>
+<span class="diff-add">+            result = value</span>
+<span class="diff-add">+        else:</span>
+<span class="diff-add">+            m = re.fullmatch(r&quot;\s*(\d+(?:\.\d+)?)\s*([A-Za-z]*)\s*&quot;, str(value))</span>
+<span class="diff-add">+            unit = m.group(2).lower() if m else None</span>
+<span class="diff-add">+            if m is None or unit not in self._UNITS:</span>
+<span class="diff-add">+                self.fail(</span>
+<span class="diff-add">+                    _(&quot;{value!r} is not a valid byte size.&quot;).format(value=value),</span>
+<span class="diff-add">+                    param,</span>
+<span class="diff-add">+                    ctx,</span>
+<span class="diff-add">+                )</span>
+<span class="diff-add">+            result = int(float(m.group(1)) * self._UNITS[unit])</span>
+<span class="diff-add">+        if result &lt; 0 or (self.min is not None and result &lt; self.min) or (</span>
+<span class="diff-add">+            self.max is not None and result &gt; self.max</span>
+<span class="diff-add">+        ):</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value} bytes is out of the allowed range.&quot;).format(value=result),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        return result</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return &quot;BYTESIZE&quot;</span></pre>
+<h3>Decoy patch</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bb1f72e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import ByteSize as ByteSize</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..9ba94dd 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,52 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class ByteSize(ParamType[int, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Convert a human readable size such as ``10``, ``1.5KB`` or ``2MiB`` into</span>
+<span class="diff-add">+    an integer number of bytes. Decimal units (KB, MB, GB, TB) are powers of</span>
+<span class="diff-add">+    1000, binary units (KiB, MiB, GiB, TiB) are powers of 1024. Units are case</span>
+<span class="diff-add">+    insensitive and a trailing ``B``/``b`` alone means bytes.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;bytesize&quot;</span>
+<span class="diff-add">+    _UNITS = {</span>
+<span class="diff-add">+        &quot;&quot;: 1, &quot;b&quot;: 1,</span>
+<span class="diff-add">+        &quot;kb&quot;: 1024, &quot;mb&quot;: 1024**2, &quot;gb&quot;: 1024**3, &quot;tb&quot;: 1024**4,</span>
+<span class="diff-add">+        &quot;kib&quot;: 1024, &quot;mib&quot;: 1024**2, &quot;gib&quot;: 1024**3, &quot;tib&quot;: 1024**4,</span>
+<span class="diff-add">+    }</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, min: int | None = None, max: int | None = None) -&gt; None:</span>
+<span class="diff-add">+        self.min = min</span>
+<span class="diff-add">+        self.max = max</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; int:</span>
+<span class="diff-add">+        import re</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        if isinstance(value, int) and not isinstance(value, bool):</span>
+<span class="diff-add">+            result = value</span>
+<span class="diff-add">+        else:</span>
+<span class="diff-add">+            m = re.fullmatch(r&quot;\s*(\d+(?:\.\d+)?)\s*([A-Za-z]*)\s*&quot;, str(value))</span>
+<span class="diff-add">+            unit = m.group(2).lower() if m else None</span>
+<span class="diff-add">+            if m is None or unit not in self._UNITS:</span>
+<span class="diff-add">+                self.fail(</span>
+<span class="diff-add">+                    _(&quot;{value!r} is not a valid byte size.&quot;).format(value=value),</span>
+<span class="diff-add">+                    param,</span>
+<span class="diff-add">+                    ctx,</span>
+<span class="diff-add">+                )</span>
+<span class="diff-add">+            result = int(float(m.group(1)) * self._UNITS[unit])</span>
+<span class="diff-add">+        if result &lt; 0 or (self.min is not None and result &lt; self.min) or (</span>
+<span class="diff-add">+            self.max is not None and result &gt; self.max</span>
+<span class="diff-add">+        ):</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value} bytes is out of the allowed range.&quot;).format(value=result),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        return result</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return &quot;BYTESIZE&quot;</span></pre>
+<h3>Hidden feature tests (tests/test_feature.py)</h3><pre>import click
+import pytest
+from click.testing import CliRunner
+
+
+def _run(args, **kw):
+    @click.command()
+    @click.option(&quot;--size&quot;, type=click.ByteSize(**kw))
+    def cli(size):
+        click.echo(repr(size))
+
+    return CliRunner().invoke(cli, args)
+
+
+@pytest.mark.parametrize(
+    &quot;raw,expected&quot;,
+    [(&quot;0&quot;, 0), (&quot;512&quot;, 512), (&quot;10B&quot;, 10), (&quot;1KB&quot;, 1000), (&quot;1kb&quot;, 1000),
+     (&quot;2MB&quot;, 2_000_000), (&quot;1GB&quot;, 10**9), (&quot;1KiB&quot;, 1024), (&quot;3MiB&quot;, 3 * 1024**2),
+     (&quot;1.5KB&quot;, 1500), (&quot;1 GiB&quot;, 1024**3)],
+)
+def test_valid_sizes(raw, expected):
+    result = _run([&quot;--size&quot;, raw])
+    assert result.exit_code == 0, result.output
+    assert result.output.strip() == repr(expected)
+
+
+@pytest.mark.parametrize(&quot;raw&quot;, [&quot;&quot;, &quot;abc&quot;, &quot;10XB&quot;, &quot;-5&quot;, &quot;1.2.3MB&quot;])
+def test_invalid_sizes_are_usage_errors(raw):
+    result = _run([&quot;--size&quot;, raw])
+    assert result.exit_code == 2
+    assert result.exception is None or isinstance(result.exception, SystemExit)
+
+
+def test_bounds():
+    assert _run([&quot;--size&quot;, &quot;1KB&quot;], max=1000).exit_code == 0
+    assert _run([&quot;--size&quot;, &quot;1KiB&quot;], max=1000).exit_code == 2
+    assert _run([&quot;--size&quot;, &quot;10&quot;], min=100).exit_code == 2
+
+
+def test_int_passthrough_and_name():
+    t = click.ByteSize()
+    assert t.convert(4096, None, None) == 4096
+    assert t.name == &quot;bytesize&quot;
+    assert isinstance(t.convert(&quot;1.9B&quot;, None, None), int)
+</pre>
+</div></details>
+<details class="task" id="click-delimited-param-type">
+<summary><span class="t-title">Add a Delimited list parameter type with per-item errors</span><span class="t-id">click-delimited-param-type</span>
+<span class="badge b-pass">gate PASS</span></summary>
+<div class="body"><div class="cols">
+<div><h3>instruction.md (agent-visible)</h3><div class="instr"><h3>Add a <code>click.Delimited</code> parameter type</h3>
+<p>Users often want <code>--ports 80,443,8080</code> instead of repeating an option. Add a <code>click.Delimited</code> parameter type.</p>
+<h4>Requirements</h4>
+<ol>
+<li><code>click.Delimited(item_type=None, sep=&quot;,&quot;, allow_empty=False)</code> is importable from the top-level <code>click</code> package.
+<li>The input string is split on <code>sep</code>; every item is whitespace-stripped and converted with <code>item_type</code> (anything accepted by <code>type=</code>; default string). The result is a <strong>tuple</strong> in input order.
+<li>Empty items (e.g. <code>&quot;1,,2&quot;</code> or a trailing comma) are a usage error by default. With <code>allow_empty=True</code> they are silently dropped.
+<li>If an item fails conversion, the error message must state the **1-based position** of the failing item, in the form <code>Item &lt;n&gt;</code>, e.g. <code>Item 2</code>, and the command exits with code 2.
+<li>A list/tuple passed directly (e.g. as <code>default=</code>) has each element converted.
+</ol></div></div>
+<div><h3>Validation</h3><div class="kv"><div><span>difficulty</span><span>medium</span></div><div><span>tags</span><span>param-type, composition, error-reporting</span></div><div><span>feature tests (fail→pass)</span><span>7</span></div><div><span>regression tests (pass→pass)</span><span>2459</span></div><div><span>nop reward</span><span><span class="badge b-zero">0</span></span></div><div><span>oracle reward</span><span><span class="badge b-pass">1</span></span></div><div><span>decoy reward</span><span><span class="badge b-pass">0.8571</span></span></div></div>
+<h3>Decoy (must be rejected)</h3><p style="font-size:14px;margin:0">Reports 0-based item positions in errors (off-by-one).</p>
+<p style="font-size:14px"><a href="https://github.com/HR10J44T/taskforge/tree/main/tasks/click-delimited-param-type">Open task package on GitHub →</a></p></div>
+</div>
+<h3>Reference solution (solution.patch)</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c563ff2 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import Delimited as Delimited</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7d56aba 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,45 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class Delimited(ParamType[&quot;tuple[t.Any, ...]&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Split a single value on ``sep`` and convert every item with</span>
+<span class="diff-add">+    ``item_type``, returning a tuple. Items are whitespace-stripped and empty</span>
+<span class="diff-add">+    items are rejected unless ``allow_empty`` is set, in which case they are</span>
+<span class="diff-add">+    dropped.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, item_type: t.Any = None, sep: str = &quot;,&quot;, allow_empty: bool = False) -&gt; None:</span>
+<span class="diff-add">+        self.item_type = convert_type(item_type)</span>
+<span class="diff-add">+        self.sep = sep</span>
+<span class="diff-add">+        self.allow_empty = allow_empty</span>
+<span class="diff-add">+        self.name = f&quot;{self.item_type.name}{sep}...&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        if isinstance(value, (list, tuple)):</span>
+<span class="diff-add">+            items = list(value)</span>
+<span class="diff-add">+        else:</span>
+<span class="diff-add">+            items = [part.strip() for part in str(value).split(self.sep)]</span>
+<span class="diff-add">+        out = []</span>
+<span class="diff-add">+        for index, item in enumerate(items):</span>
+<span class="diff-add">+            if item == &quot;&quot;:</span>
+<span class="diff-add">+                if self.allow_empty:</span>
+<span class="diff-add">+                    continue</span>
+<span class="diff-add">+                self.fail(_(&quot;Item {index} is empty.&quot;).format(index=index + 1), param, ctx)</span>
+<span class="diff-add">+            try:</span>
+<span class="diff-add">+                out.append(self.item_type.convert(item, param, ctx))</span>
+<span class="diff-add">+            except BadParameter as e:</span>
+<span class="diff-add">+                self.fail(</span>
+<span class="diff-add">+                    _(&quot;Item {index} ({item!r}): {message}&quot;).format(</span>
+<span class="diff-add">+                        index=index + 1, item=item, message=e.message</span>
+<span class="diff-add">+                    ),</span>
+<span class="diff-add">+                    param,</span>
+<span class="diff-add">+                    ctx,</span>
+<span class="diff-add">+                )</span>
+<span class="diff-add">+        return tuple(out)</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return f&quot;Delimited({self.item_type!r}, sep={self.sep!r})&quot;</span></pre>
+<h3>Decoy patch</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c563ff2 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import Delimited as Delimited</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e57bcad 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,45 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class Delimited(ParamType[&quot;tuple[t.Any, ...]&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Split a single value on ``sep`` and convert every item with</span>
+<span class="diff-add">+    ``item_type``, returning a tuple. Items are whitespace-stripped and empty</span>
+<span class="diff-add">+    items are rejected unless ``allow_empty`` is set, in which case they are</span>
+<span class="diff-add">+    dropped.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, item_type: t.Any = None, sep: str = &quot;,&quot;, allow_empty: bool = False) -&gt; None:</span>
+<span class="diff-add">+        self.item_type = convert_type(item_type)</span>
+<span class="diff-add">+        self.sep = sep</span>
+<span class="diff-add">+        self.allow_empty = allow_empty</span>
+<span class="diff-add">+        self.name = f&quot;{self.item_type.name}{sep}...&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        if isinstance(value, (list, tuple)):</span>
+<span class="diff-add">+            items = list(value)</span>
+<span class="diff-add">+        else:</span>
+<span class="diff-add">+            items = [part.strip() for part in str(value).split(self.sep)]</span>
+<span class="diff-add">+        out = []</span>
+<span class="diff-add">+        for index, item in enumerate(items):</span>
+<span class="diff-add">+            if item == &quot;&quot;:</span>
+<span class="diff-add">+                if self.allow_empty:</span>
+<span class="diff-add">+                    continue</span>
+<span class="diff-add">+                self.fail(_(&quot;Item {index} is empty.&quot;).format(index=index + 1), param, ctx)</span>
+<span class="diff-add">+            try:</span>
+<span class="diff-add">+                out.append(self.item_type.convert(item, param, ctx))</span>
+<span class="diff-add">+            except BadParameter as e:</span>
+<span class="diff-add">+                self.fail(</span>
+<span class="diff-add">+                    _(&quot;Item {index} ({item!r}): {message}&quot;).format(</span>
+<span class="diff-add">+                        index=index, item=item, message=e.message</span>
+<span class="diff-add">+                    ),</span>
+<span class="diff-add">+                    param,</span>
+<span class="diff-add">+                    ctx,</span>
+<span class="diff-add">+                )</span>
+<span class="diff-add">+        return tuple(out)</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return f&quot;Delimited({self.item_type!r}, sep={self.sep!r})&quot;</span></pre>
+<h3>Hidden feature tests (tests/test_feature.py)</h3><pre>import click
+import pytest
+from click.testing import CliRunner
+
+
+def _run(args, **kw):
+    @click.command()
+    @click.option(&quot;--v&quot;, type=click.Delimited(**kw))
+    def cli(v):
+        click.echo(repr(v))
+
+    return CliRunner().invoke(cli, args)
+
+
+def test_strings_default():
+    r = _run([&quot;--v&quot;, &quot;a, b ,c&quot;])
+    assert r.exit_code == 0, r.output
+    assert r.output.strip() == repr((&quot;a&quot;, &quot;b&quot;, &quot;c&quot;))
+
+
+def test_typed_items_and_custom_sep():
+    r = _run([&quot;--v&quot;, &quot;80;443;8080&quot;], item_type=int, sep=&quot;;&quot;)
+    assert r.output.strip() == repr((80, 443, 8080))
+
+
+def test_error_names_failing_position():
+    r = _run([&quot;--v&quot;, &quot;1,x,3&quot;], item_type=int)
+    assert r.exit_code == 2
+    assert &quot;Item 2&quot; in r.output
+
+
+@pytest.mark.parametrize(&quot;raw&quot;, [&quot;1,,2&quot;, &quot;1,2,&quot;])
+def test_empty_items_rejected(raw):
+    assert _run([&quot;--v&quot;, raw], item_type=int).exit_code == 2
+
+
+def test_allow_empty_drops_items():
+    r = _run([&quot;--v&quot;, &quot;1,,2,&quot;], item_type=int, allow_empty=True)
+    assert r.output.strip() == repr((1, 2))
+
+
+def test_sequence_default_converted():
+    @click.command()
+    @click.option(&quot;--v&quot;, type=click.Delimited(int), default=[&quot;1&quot;, &quot;2&quot;])
+    def cli(v):
+        click.echo(repr(v))
+
+    assert CliRunner().invoke(cli, []).output.strip() == repr((1, 2))
+</pre>
+</div></details>
+<details class="task" id="click-duration-param-type">
+<summary><span class="t-title">Add a Duration parameter type</span><span class="t-id">click-duration-param-type</span>
+<span class="badge b-pass">gate PASS</span></summary>
+<div class="body"><div class="cols">
+<div><h3>instruction.md (agent-visible)</h3><div class="instr"><h3>Add a <code>click.Duration</code> parameter type</h3>
+<p>Add a parameter type <code>click.Duration</code> that parses compound, human-written durations (for example <code>--timeout 1h30m</code>) into <code>datetime.timedelta</code> objects.</p>
+<h4>Requirements</h4>
+<ol>
+<li><code>click.Duration</code> is importable from the top-level <code>click</code> package and usable as <code>type=click.Duration()</code>.
+<li>A duration is one or more <code>&lt;integer&gt;&lt;unit&gt;</code> components. Units: <code>w</code> (weeks), <code>d</code> (days), <code>h</code> (hours), <code>m</code> (minutes), <code>s</code> (seconds), <code>ms</code> (milliseconds). Units are case-insensitive and spaces between components are allowed (<code>&quot;2d 4h&quot;</code>).
+<li>Each unit may appear <strong>at most once</strong> and components must be in <strong>descending order</strong> (<code>1h30m</code> is valid; <code>30m1h</code> and <code>1m1m</code> are invalid).
+<li>A bare number without unit, an empty string, unknown units or any other text is invalid.
+<li>Invalid values produce a click usage error (exit code 2).
+<li>A <code>datetime.timedelta</code> passed directly (e.g. as <code>default=</code>) is returned unchanged.
+<li>The type&#x27;s <code>name</code> is <code>&quot;duration&quot;</code>.
+</ol></div></div>
+<div><h3>Validation</h3><div class="kv"><div><span>difficulty</span><span>medium</span></div><div><span>tags</span><span>param-type, parsing, datetime</span></div><div><span>feature tests (fail→pass)</span><span>17</span></div><div><span>regression tests (pass→pass)</span><span>2459</span></div><div><span>nop reward</span><span><span class="badge b-zero">0</span></span></div><div><span>oracle reward</span><span><span class="badge b-pass">1</span></span></div><div><span>decoy reward</span><span><span class="badge b-pass">0.8235</span></span></div></div>
+<h3>Decoy (must be rejected)</h3><p style="font-size:14px;margin:0">Parses components correctly but never enforces the uniqueness / descending-order rule.</p>
+<p style="font-size:14px"><a href="https://github.com/HR10J44T/taskforge/tree/main/tasks/click-duration-param-type">Open task package on GitHub →</a></p></div>
+</div>
+<h3>Reference solution (solution.patch)</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bc14585 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import Duration as Duration</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d5c824f 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,39 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class Duration(ParamType[&quot;datetime.timedelta&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Convert compound durations such as ``90s``, ``1h30m`` or ``2d 4h`` into a</span>
+<span class="diff-add">+    :class:`datetime.timedelta`. Supported units: ``w``, ``d``, ``h``, ``m``,</span>
+<span class="diff-add">+    ``s``, ``ms``. Each unit may appear at most once and units must be in</span>
+<span class="diff-add">+    descending order.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;duration&quot;</span>
+<span class="diff-add">+    _ORDER = [&quot;w&quot;, &quot;d&quot;, &quot;h&quot;, &quot;m&quot;, &quot;s&quot;, &quot;ms&quot;]</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        import re</span>
+<span class="diff-add">+        from datetime import timedelta</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        if isinstance(value, timedelta):</span>
+<span class="diff-add">+            return value</span>
+<span class="diff-add">+        text = str(value).replace(&quot; &quot;, &quot;&quot;).lower()</span>
+<span class="diff-add">+        parts = re.findall(r&quot;(\d+)(ms|w|d|h|m|s)&quot;, text)</span>
+<span class="diff-add">+        if not text or &quot;&quot;.join(n + u for n, u in parts) != text:</span>
+<span class="diff-add">+            self.fail(_(&quot;{value!r} is not a valid duration.&quot;).format(value=value), param, ctx)</span>
+<span class="diff-add">+        positions = [self._ORDER.index(u) for _n, u in parts]</span>
+<span class="diff-add">+        if positions != sorted(set(positions)):</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value!r} has repeated or out-of-order units.&quot;).format(value=value),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        kw = {&quot;w&quot;: &quot;weeks&quot;, &quot;d&quot;: &quot;days&quot;, &quot;h&quot;: &quot;hours&quot;, &quot;m&quot;: &quot;minutes&quot;, &quot;s&quot;: &quot;seconds&quot;, &quot;ms&quot;: &quot;milliseconds&quot;}</span>
+<span class="diff-add">+        return timedelta(**{kw[u]: int(n) for n, u in parts})</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return &quot;DURATION&quot;</span></pre>
+<h3>Decoy patch</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bc14585 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import Duration as Duration</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..49f0083 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,39 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class Duration(ParamType[&quot;datetime.timedelta&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Convert compound durations such as ``90s``, ``1h30m`` or ``2d 4h`` into a</span>
+<span class="diff-add">+    :class:`datetime.timedelta`. Supported units: ``w``, ``d``, ``h``, ``m``,</span>
+<span class="diff-add">+    ``s``, ``ms``. Each unit may appear at most once and units must be in</span>
+<span class="diff-add">+    descending order.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;duration&quot;</span>
+<span class="diff-add">+    _ORDER = [&quot;w&quot;, &quot;d&quot;, &quot;h&quot;, &quot;m&quot;, &quot;s&quot;, &quot;ms&quot;]</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        import re</span>
+<span class="diff-add">+        from datetime import timedelta</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        if isinstance(value, timedelta):</span>
+<span class="diff-add">+            return value</span>
+<span class="diff-add">+        text = str(value).replace(&quot; &quot;, &quot;&quot;).lower()</span>
+<span class="diff-add">+        parts = re.findall(r&quot;(\d+)(ms|w|d|h|m|s)&quot;, text)</span>
+<span class="diff-add">+        if not text or &quot;&quot;.join(n + u for n, u in parts) != text:</span>
+<span class="diff-add">+            self.fail(_(&quot;{value!r} is not a valid duration.&quot;).format(value=value), param, ctx)</span>
+<span class="diff-add">+        positions = [self._ORDER.index(u) for _n, u in parts]</span>
+<span class="diff-add">+        if False:</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value!r} has repeated or out-of-order units.&quot;).format(value=value),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        kw = {&quot;w&quot;: &quot;weeks&quot;, &quot;d&quot;: &quot;days&quot;, &quot;h&quot;: &quot;hours&quot;, &quot;m&quot;: &quot;minutes&quot;, &quot;s&quot;: &quot;seconds&quot;, &quot;ms&quot;: &quot;milliseconds&quot;}</span>
+<span class="diff-add">+        return timedelta(**{kw[u]: int(n) for n, u in parts})</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return &quot;DURATION&quot;</span></pre>
+<h3>Hidden feature tests (tests/test_feature.py)</h3><pre>from datetime import timedelta
+
+import click
+import pytest
+from click.testing import CliRunner
+
+
+def _run(raw):
+    @click.command()
+    @click.option(&quot;--t&quot;, type=click.Duration())
+    def cli(t):
+        click.echo(int(t.total_seconds() * 1000))
+
+    return CliRunner().invoke(cli, [&quot;--t&quot;, raw])
+
+
+@pytest.mark.parametrize(
+    &quot;raw,ms&quot;,
+    [(&quot;90s&quot;, 90_000), (&quot;1h30m&quot;, 5_400_000), (&quot;2d 4h&quot;, (48 + 4) * 3_600_000),
+     (&quot;1w&quot;, 7 * 86_400_000), (&quot;250ms&quot;, 250), (&quot;1M&quot;, 60_000), (&quot;1h1m1s1ms&quot;, 3_661_001)],
+)
+def test_valid(raw, ms):
+    result = _run(raw)
+    assert result.exit_code == 0, result.output
+    assert int(result.output) == ms
+
+
+@pytest.mark.parametrize(&quot;raw&quot;, [&quot;&quot;, &quot;10&quot;, &quot;5y&quot;, &quot;h&quot;, &quot;1h30&quot;, &quot;abc&quot;])
+def test_invalid_syntax(raw):
+    assert _run(raw).exit_code == 2
+
+
+@pytest.mark.parametrize(&quot;raw&quot;, [&quot;30m1h&quot;, &quot;1m1m&quot;, &quot;5s2d&quot;])
+def test_order_and_uniqueness_rules(raw):
+    assert _run(raw).exit_code == 2
+
+
+def test_passthrough_and_name():
+    d = click.Duration()
+    assert d.convert(timedelta(seconds=3), None, None) == timedelta(seconds=3)
+    assert d.name == &quot;duration&quot;
+</pre>
+</div></details>
+<details class="task" id="click-keyvalue-param-type">
+<summary><span class="t-title">Add a KeyValue parameter type with typed values</span><span class="t-id">click-keyvalue-param-type</span>
+<span class="badge b-pass">gate PASS</span></summary>
+<div class="body"><div class="cols">
+<div><h3>instruction.md (agent-visible)</h3><div class="instr"><h3>Add a <code>click.KeyValue</code> parameter type</h3>
+<p>Many CLIs accept repeated <code>--set key=value</code> flags (e.g. <code>--label env=prod --label tier=web</code>). Add a <code>click.KeyValue</code> parameter type for this.</p>
+<h4>Requirements</h4>
+<ol>
+<li><code>click.KeyValue(value_type=None, separator=&quot;=&quot;)</code> is importable from the top-level <code>click</code> package.
+<li>Converting <code>&quot;KEY=VALUE&quot;</code> returns the tuple <code>(key, value)</code>.
+<ul>
+<li>Split on the <strong>first</strong> separator only: <code>&quot;url=a=b&quot;</code> -&gt; <code>(&quot;url&quot;, &quot;a=b&quot;)</code>.</li>
+<li>Leading/trailing whitespace around the key is stripped.</li>
+<li>The value may be empty: <code>&quot;k=&quot;</code> -&gt; <code>(&quot;k&quot;, &quot;&quot;)</code>.</li>
+<li><code>value_type</code> accepts anything click accepts as <code>type=</code> (e.g. <code>int</code>, <code>click.INT</code>, <code>click.Choice([...])</code>); the value part is converted with it and conversion errors surface as normal click usage errors. Default is string.
+<li>A missing separator or an empty key is a usage error (exit code 2).
+<li>A custom <code>separator</code> (e.g. <code>&quot;:&quot;</code>) must be honoured.
+<li>With <code>multiple=True</code>, <code>dict(values)</code> must give the expected mapping.
+</ul>
+</ol></div></div>
+<div><h3>Validation</h3><div class="kv"><div><span>difficulty</span><span>medium</span></div><div><span>tags</span><span>param-type, composition, multiple</span></div><div><span>feature tests (fail→pass)</span><span>8</span></div><div><span>regression tests (pass→pass)</span><span>2459</span></div><div><span>nop reward</span><span><span class="badge b-zero">0</span></span></div><div><span>oracle reward</span><span><span class="badge b-pass">1</span></span></div><div><span>decoy reward</span><span><span class="badge b-pass">0.875</span></span></div></div>
+<h3>Decoy (must be rejected)</h3><p style="font-size:14px;margin:0">Splits on the last separator instead of the first (breaks values containing &#x27;=&#x27;).</p>
+<p style="font-size:14px"><a href="https://github.com/HR10J44T/taskforge/tree/main/tasks/click-keyvalue-param-type">Open task package on GitHub →</a></p></div>
+</div>
+<h3>Reference solution (solution.patch)</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b222180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import KeyValue as KeyValue</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..498e929 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,34 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class KeyValue(ParamType[&quot;tuple[str, t.Any]&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Parse ``KEY=VALUE`` into a ``(key, value)`` tuple. The value is split on</span>
+<span class="diff-add">+    the first ``=`` and converted with ``value_type``. Combined with</span>
+<span class="diff-add">+    ``multiple=True`` the result can be passed straight to ``dict()``.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;key=value&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, value_type: t.Any = None, separator: str = &quot;=&quot;) -&gt; None:</span>
+<span class="diff-add">+        self.value_type = convert_type(value_type)</span>
+<span class="diff-add">+        self.separator = separator</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        if isinstance(value, tuple) and len(value) == 2:</span>
+<span class="diff-add">+            return value</span>
+<span class="diff-add">+        key, sep, raw = str(value).partition(self.separator)</span>
+<span class="diff-add">+        key = key.strip()</span>
+<span class="diff-add">+        if not sep or not key:</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value!r} is not in KEY{sep}VALUE form.&quot;).format(value=value, sep=self.separator),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        return key, self.value_type.convert(raw, param, ctx)</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return f&quot;KeyValue({self.value_type!r})&quot;</span></pre>
+<h3>Decoy patch</h3><pre>diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b222180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+<span class="diff-hunk">@@ -67,6 +67,7 @@ from .types import STRING as STRING</span>
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+<span class="diff-add">+from .types import KeyValue as KeyValue</span>
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..13193dd 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+<span class="diff-hunk">@@ -1435,3 +1435,34 @@ class OptionHelpExtra(t.TypedDict, total=False):</span>
+     default: str
+     range: str
+     required: str
+<span class="diff-add">+</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+class KeyValue(ParamType[&quot;tuple[str, t.Any]&quot;, t.Any]):</span>
+<span class="diff-add">+    &quot;&quot;&quot;Parse ``KEY=VALUE`` into a ``(key, value)`` tuple. The value is split on</span>
+<span class="diff-add">+    the first ``=`` and converted with ``value_type``. Combined with</span>
+<span class="diff-add">+    ``multiple=True`` the result can be passed straight to ``dict()``.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    .. versionadded:: 8.6</span>
+<span class="diff-add">+    &quot;&quot;&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    name = &quot;key=value&quot;</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __init__(self, value_type: t.Any = None, separator: str = &quot;=&quot;) -&gt; None:</span>
+<span class="diff-add">+        self.value_type = convert_type(value_type)</span>
+<span class="diff-add">+        self.separator = separator</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -&gt; t.Any:</span>
+<span class="diff-add">+        if isinstance(value, tuple) and len(value) == 2:</span>
+<span class="diff-add">+            return value</span>
+<span class="diff-add">+        key, sep, raw = str(value).rpartition(self.separator)</span>
+<span class="diff-add">+        key = key.strip()</span>
+<span class="diff-add">+        if not sep or not key:</span>
+<span class="diff-add">+            self.fail(</span>
+<span class="diff-add">+                _(&quot;{value!r} is not in KEY{sep}VALUE form.&quot;).format(value=value, sep=self.separator),</span>
+<span class="diff-add">+                param,</span>
+<span class="diff-add">+                ctx,</span>
+<span class="diff-add">+            )</span>
+<span class="diff-add">+        return key, self.value_type.convert(raw, param, ctx)</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+    def __repr__(self) -&gt; str:</span>
+<span class="diff-add">+        return f&quot;KeyValue({self.value_type!r})&quot;</span></pre>
+<h3>Hidden feature tests (tests/test_feature.py)</h3><pre>import click
+import pytest
+from click.testing import CliRunner
+
+
+def _cli(**kw):
+    @click.command()
+    @click.option(&quot;--set&quot;, &quot;pairs&quot;, type=click.KeyValue(**kw), multiple=True)
+    def cli(pairs):
+        click.echo(repr(dict(pairs)))
+
+    return cli
+
+
+def test_basic_multiple_to_dict():
+    r = CliRunner().invoke(_cli(), [&quot;--set&quot;, &quot;env=prod&quot;, &quot;--set&quot;, &quot; tier =web&quot;])
+    assert r.exit_code == 0, r.output
+    assert r.output.strip() == repr({&quot;env&quot;: &quot;prod&quot;, &quot;tier&quot;: &quot;web&quot;})
+
+
+def test_split_on_first_separator_and_empty_value():
+    r = CliRunner().invoke(_cli(), [&quot;--set&quot;, &quot;url=a=b&quot;, &quot;--set&quot;, &quot;k=&quot;])
+    assert r.exit_code == 0, r.output
+    assert r.output.strip() == repr({&quot;url&quot;: &quot;a=b&quot;, &quot;k&quot;: &quot;&quot;})
+
+
+def test_typed_values():
+    r = CliRunner().invoke(_cli(value_type=int), [&quot;--set&quot;, &quot;port=8080&quot;])
+    assert r.output.strip() == repr({&quot;port&quot;: 8080})
+    r = CliRunner().invoke(_cli(value_type=int), [&quot;--set&quot;, &quot;port=http&quot;])
+    assert r.exit_code == 2
+
+
+def test_choice_value_type():
+    cli = _cli(value_type=click.Choice([&quot;a&quot;, &quot;b&quot;]))
+    assert CliRunner().invoke(cli, [&quot;--set&quot;, &quot;x=a&quot;]).exit_code == 0
+    assert CliRunner().invoke(cli, [&quot;--set&quot;, &quot;x=c&quot;]).exit_code == 2
+
+
+@pytest.mark.parametrize(&quot;raw&quot;, [&quot;novalue&quot;, &quot;=x&quot;, &quot;  =x&quot;])
+def test_invalid(raw):
+    assert CliRunner().invoke(_cli(), [&quot;--set&quot;, raw]).exit_code == 2
+
+
+def test_custom_separator():
+    r = CliRunner().invoke(_cli(separator=&quot;:&quot;), [&quot;--set&quot;, &quot;a:1=2&quot;])
+    assert r.output.strip() == repr({&quot;a&quot;: &quot;1=2&quot;})
+</pre>
+</div></details>
+<details class="task" id="click-result-check-returncode">
+<summary><span class="t-title">Add Result.check_returncode() to the testing API</span><span class="t-id">click-result-check-returncode</span>
+<span class="badge b-pass">gate PASS</span></summary>
+<div class="body"><div class="cols">
+<div><h3>instruction.md (agent-visible)</h3><div class="instr"><h3>Add <code>Result.check_returncode()</code> to <code>click.testing</code></h3>
+<p>Tests written with <code>CliRunner</code> often repeat <code>assert result.exit_code == 0, result.output</code>. Add a helper on <code>click.testing.Result</code>.</p>
+<h4>Requirements</h4>
+<ol>
+<li>New method <code>Result.check_returncode(expected=0)</code>.
+<li>If <code>result.exit_code == expected</code> it returns the same <code>Result</code> object (so it can be chained: <code>runner.invoke(cli).check_returncode().output</code>).
+<li>Otherwise it raises <code>AssertionError</code>. The message must contain:
+<ul>
+<li>the actual exit code and the expected exit code,</li>
+<li>the captured <code>output</code>,</li>
+<li><code>repr()</code> of <code>result.exception</code> when an exception other than <code>SystemExit</code></li> was raised.
+<li>Works for non-zero expectations, e.g. <code>check_returncode(2)</code> for usage errors.
+</ul>
+</ol></div></div>
+<div><h3>Validation</h3><div class="kv"><div><span>difficulty</span><span>easy</span></div><div><span>tags</span><span>testing-api, developer-experience</span></div><div><span>feature tests (fail→pass)</span><span>4</span></div><div><span>regression tests (pass→pass)</span><span>2459</span></div><div><span>nop reward</span><span><span class="badge b-zero">0</span></span></div><div><span>oracle reward</span><span><span class="badge b-pass">1</span></span></div><div><span>decoy reward</span><span><span class="badge b-pass">0.75</span></span></div></div>
+<h3>Decoy (must be rejected)</h3><p style="font-size:14px;margin:0">Only fails when an exception was captured, missing plain non-zero exits like ctx.exit(3).</p>
+<p style="font-size:14px"><a href="https://github.com/HR10J44T/taskforge/tree/main/tasks/click-result-check-returncode">Open task package on GitHub →</a></p></div>
+</div>
+<h3>Reference solution (solution.patch)</h3><pre>diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..2409060 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+<span class="diff-hunk">@@ -313,6 +313,26 @@ class Result:</span>
+         exc_str = repr(self.exception) if self.exception else &quot;okay&quot;
+         return f&quot;&lt;{type(self).__name__} {exc_str}&gt;&quot;
+ 
+<span class="diff-add">+    def check_returncode(self, expected: int = 0) -&gt; Result:</span>
+<span class="diff-add">+        &quot;&quot;&quot;Raise :exc:`AssertionError` if :attr:`exit_code` is not ``expected``.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        The error message contains the actual and expected exit codes, the</span>
+<span class="diff-add">+        captured output and, if one was raised, the exception. Returns the</span>
+<span class="diff-add">+        result itself so calls can be chained.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        .. versionadded:: 8.6</span>
+<span class="diff-add">+        &quot;&quot;&quot;</span>
+<span class="diff-add">+        if self.exit_code != expected:</span>
+<span class="diff-add">+            details = [</span>
+<span class="diff-add">+                f&quot;exit code {self.exit_code} (expected {expected})&quot;,</span>
+<span class="diff-add">+                &quot;output:&quot;,</span>
+<span class="diff-add">+                self.output,</span>
+<span class="diff-add">+            ]</span>
+<span class="diff-add">+            if self.exception is not None and not isinstance(self.exception, SystemExit):</span>
+<span class="diff-add">+                details.append(f&quot;exception: {self.exception!r}&quot;)</span>
+<span class="diff-add">+            raise AssertionError(&quot;\n&quot;.join(details))</span>
+<span class="diff-add">+        return self</span>
+<span class="diff-add">+</span>
+ 
+ class CliRunner:
+     &quot;&quot;&quot;The CLI runner provides functionality to invoke a Click command line</pre>
+<h3>Decoy patch</h3><pre>diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..59ccee4 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+<span class="diff-hunk">@@ -313,6 +313,26 @@ class Result:</span>
+         exc_str = repr(self.exception) if self.exception else &quot;okay&quot;
+         return f&quot;&lt;{type(self).__name__} {exc_str}&gt;&quot;
+ 
+<span class="diff-add">+    def check_returncode(self, expected: int = 0) -&gt; Result:</span>
+<span class="diff-add">+        &quot;&quot;&quot;Raise :exc:`AssertionError` if :attr:`exit_code` is not ``expected``.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        The error message contains the actual and expected exit codes, the</span>
+<span class="diff-add">+        captured output and, if one was raised, the exception. Returns the</span>
+<span class="diff-add">+        result itself so calls can be chained.</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+        .. versionadded:: 8.6</span>
+<span class="diff-add">+        &quot;&quot;&quot;</span>
+<span class="diff-add">+        if self.exception is not None and self.exit_code != expected:</span>
+<span class="diff-add">+            details = [</span>
+<span class="diff-add">+                f&quot;exit code {self.exit_code} (expected {expected})&quot;,</span>
+<span class="diff-add">+                &quot;output:&quot;,</span>
+<span class="diff-add">+                self.output,</span>
+<span class="diff-add">+            ]</span>
+<span class="diff-add">+            if self.exception is not None and not isinstance(self.exception, SystemExit):</span>
+<span class="diff-add">+                details.append(f&quot;exception: {self.exception!r}&quot;)</span>
+<span class="diff-add">+            raise AssertionError(&quot;\n&quot;.join(details))</span>
+<span class="diff-add">+        return self</span>
+<span class="diff-add">+</span>
+ 
+ class CliRunner:
+     &quot;&quot;&quot;The CLI runner provides functionality to invoke a Click command line</pre>
+<h3>Hidden feature tests (tests/test_feature.py)</h3><pre>import click
+import pytest
+from click.testing import CliRunner
+
+
+@click.command()
+@click.option(&quot;--code&quot;, type=int, default=0)
+@click.option(&quot;--boom&quot;, is_flag=True)
+def cli(code, boom):
+    click.echo(&quot;hello-output&quot;)
+    if boom:
+        raise RuntimeError(&quot;kaboom&quot;)
+    click.get_current_context().exit(code)
+
+
+def test_success_returns_self_for_chaining():
+    r = CliRunner().invoke(cli, [])
+    assert r.check_returncode() is r
+    assert r.check_returncode().output.strip() == &quot;hello-output&quot;
+
+
+def test_plain_nonzero_exit_raises_with_codes_and_output():
+    r = CliRunner().invoke(cli, [&quot;--code&quot;, &quot;3&quot;])
+    with pytest.raises(AssertionError) as e:
+        r.check_returncode()
+    msg = str(e.value)
+    assert &quot;3&quot; in msg and &quot;0&quot; in msg and &quot;hello-output&quot; in msg
+
+
+def test_expected_nonzero():
+    r = CliRunner().invoke(cli, [&quot;--code&quot;, &quot;nope&quot;])
+    assert r.check_returncode(2) is r
+    with pytest.raises(AssertionError):
+        CliRunner().invoke(cli, []).check_returncode(2)
+
+
+def test_exception_included():
+    r = CliRunner().invoke(cli, [&quot;--boom&quot;])
+    with pytest.raises(AssertionError) as e:
+        r.check_returncode()
+    assert &quot;kaboom&quot; in str(e.value)
+</pre>
+</div></details>
+
+<h2>Reproduce</h2>
+<pre>git clone https://github.com/HR10J44T/taskforge.git && cd taskforge
+./scripts/run_all.sh          # clone click@8.5.1, generate tasks, run the gate
+./scripts/harbor_validate.sh  # official Harbor nop/oracle matrix (Docker + harbor==0.25.*)</pre>
+</main>
+<footer><div class="wrap">Generated from <code>tasks/</code> and <code>evidence/</code> by <code>scripts/build_site.py</code>.
+Pipeline MIT-licensed; patches target pallets/click (BSD-3-Clause).</div></footer>
+</body></html>
