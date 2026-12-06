@@ -14,6 +14,8 @@ if it passes a validation gate.
 | Tasks generated | 5 |
 | Local gate result | 5/5 pass (see `evidence/summary.json`) |
 
+**Live report:** https://hr10j44t.github.io/taskforge/ (built from `tasks/` and `evidence/` by `scripts/build_site.py`)
+
 ## Quick start
 
 ```bash
