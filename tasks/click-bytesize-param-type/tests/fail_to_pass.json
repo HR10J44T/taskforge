@@ -1,0 +1,20 @@
+[
+ "test_bounds",
+ "test_int_passthrough_and_name",
+ "test_invalid_sizes_are_usage_errors[-5]",
+ "test_invalid_sizes_are_usage_errors[1.2.3MB]",
+ "test_invalid_sizes_are_usage_errors[10XB]",
+ "test_invalid_sizes_are_usage_errors[]",
+ "test_invalid_sizes_are_usage_errors[abc]",
+ "test_valid_sizes[0-0]",
+ "test_valid_sizes[1 GiB-1073741824]",
+ "test_valid_sizes[1.5KB-1500]",
+ "test_valid_sizes[10B-10]",
+ "test_valid_sizes[1GB-1000000000]",
+ "test_valid_sizes[1KB-1000]",
+ "test_valid_sizes[1KiB-1024]",
+ "test_valid_sizes[1kb-1000]",
+ "test_valid_sizes[2MB-2000000]",
+ "test_valid_sizes[3MiB-3145728]",
+ "test_valid_sizes[512-512]"
+]

@@ -1,0 +1,10 @@
+[
+ "test_basic_multiple_to_dict",
+ "test_choice_value_type",
+ "test_custom_separator",
+ "test_invalid[  =x]",
+ "test_invalid[=x]",
+ "test_invalid[novalue]",
+ "test_split_on_first_separator_and_empty_value",
+ "test_typed_values"
+]

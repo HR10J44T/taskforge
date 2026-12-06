@@ -1,0 +1,19 @@
+[
+ "test_invalid_syntax[10]",
+ "test_invalid_syntax[1h30]",
+ "test_invalid_syntax[5y]",
+ "test_invalid_syntax[]",
+ "test_invalid_syntax[abc]",
+ "test_invalid_syntax[h]",
+ "test_order_and_uniqueness_rules[1m1m]",
+ "test_order_and_uniqueness_rules[30m1h]",
+ "test_order_and_uniqueness_rules[5s2d]",
+ "test_passthrough_and_name",
+ "test_valid[1M-60000]",
+ "test_valid[1h1m1s1ms-3661001]",
+ "test_valid[1h30m-5400000]",
+ "test_valid[1w-604800000]",
+ "test_valid[250ms-250]",
+ "test_valid[2d 4h-187200000]",
+ "test_valid[90s-90000]"
+]

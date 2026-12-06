@@ -1,0 +1,28 @@
+version = "1.0"
+
+[metadata]
+id = "click-delimited-param-type"
+title = "Add a Delimited list parameter type with per-item errors"
+author_name = "TaskForge pipeline"
+difficulty = "medium"
+category = "feature-development"
+tags = ["param-type", "composition", "error-reporting"]
+repo_url = "https://github.com/pallets/click.git"
+repo_name = "pallets/click"
+base_ref = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+language = "python"
+test_runner = "pytest"
+license = "BSD-3-Clause"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

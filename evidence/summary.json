@@ -1,0 +1,37 @@
+[
+  {
+    "task": "click-bytesize-param-type",
+    "passed": true,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "decoy": 0.6667
+  },
+  {
+    "task": "click-duration-param-type",
+    "passed": true,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "decoy": 0.8235
+  },
+  {
+    "task": "click-keyvalue-param-type",
+    "passed": true,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "decoy": 0.875
+  },
+  {
+    "task": "click-delimited-param-type",
+    "passed": true,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "decoy": 0.8571
+  },
+  {
+    "task": "click-result-check-returncode",
+    "passed": true,
+    "nop": 0.0,
+    "oracle": 1.0,
+    "decoy": 0.75
+  }
+]

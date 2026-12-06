@@ -1,0 +1,41 @@
+{
+  "task": "click-bytesize-param-type",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_tag": "8.5.1",
+  "decoy_description": "Treats decimal units (KB/MB) as binary (1024-based), a common real-world mistake.",
+  "gate": {
+    "nop_reward_is_0": true,
+    "oracle_reward_is_1": true,
+    "decoy_rejected": true
+  },
+  "passed": true,
+  "results": {
+    "nop": {
+      "reward": 0.0,
+      "feature_passed": 0,
+      "feature_total": 18,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 6.42
+    },
+    "oracle": {
+      "reward": 1.0,
+      "feature_passed": 18,
+      "feature_total": 18,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 5.71
+    },
+    "decoy": {
+      "reward": 0.6667,
+      "feature_passed": 12,
+      "feature_total": 18,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 6.25
+    }
+  }
+}

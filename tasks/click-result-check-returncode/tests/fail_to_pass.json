@@ -1,0 +1,6 @@
+[
+ "test_exception_included",
+ "test_expected_nonzero",
+ "test_plain_nonzero_exit_raises_with_codes_and_output",
+ "test_success_returns_self_for_chaining"
+]

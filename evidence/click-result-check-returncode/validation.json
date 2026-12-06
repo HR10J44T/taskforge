@@ -1,0 +1,41 @@
+{
+  "task": "click-result-check-returncode",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_tag": "8.5.1",
+  "decoy_description": "Only fails when an exception was captured, missing plain non-zero exits like ctx.exit(3).",
+  "gate": {
+    "nop_reward_is_0": true,
+    "oracle_reward_is_1": true,
+    "decoy_rejected": true
+  },
+  "passed": true,
+  "results": {
+    "nop": {
+      "reward": 0.0,
+      "feature_passed": 0,
+      "feature_total": 4,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 5.64
+    },
+    "oracle": {
+      "reward": 1.0,
+      "feature_passed": 4,
+      "feature_total": 4,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 5.39
+    },
+    "decoy": {
+      "reward": 0.75,
+      "feature_passed": 3,
+      "feature_total": 4,
+      "regression_failed": 0,
+      "regression_total": 2459,
+      "regression_failed_sample": [],
+      "seconds": 5.7
+    }
+  }
+}
